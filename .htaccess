@@ -1,0 +1,19 @@
+Options -Indexes
+RewriteEngine On
+
+# ── Izinkan akses langsung ke file/folder yang ada ──────────────
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ── Mobile API: /mobile_api.php/xxx → mobile_api.php ────────────
+RewriteCond %{REQUEST_URI} ^/pos-app/mobile_api\.php/
+RewriteRule ^pos-app/mobile_api\.php/(.*)$ /pos-app/mobile_api.php [QSA,L]
+
+# ── Fallback web app → index.php ────────────────────────────────
+# Jangan redirect jika sudah index.php (cegah redirect loop)
+RewriteCond %{REQUEST_URI} !index\.php
+# Jangan redirect file/folder yang ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
